@@ -4,20 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krish Patel</title>
+  <link rel="icon" href="./assets/favicon.ico">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-  <section id="landing-page">
+  <section id="landing-page" onmousemove="moveBackground(event)">
     <nav>
       <figure>
         <img src="./assets/logo.svg" id="personal-logo" alt="Logo">
       </figure>
       <ul class="nav__link--list">
-        <li class="nav__link"><a href="#about" class="nav__link--anchor link__hover-effect link__hover-effect--black">About</a></li>
+        <li class="nav__link" onclick="toggleModal()"><a href="#" class="nav__link--anchor link__hover-effect link__hover-effect--black">About</a></li>
         <li class="nav__link"><a href="#projects" class="nav__link--anchor link__hover-effect link__hover-effect--black">Projects</a></li>
-        <li class="nav__link"><a href="#contact" class="nav__link--anchor link__hover-effect link__hover-effect--black">Contact</a></li>
-        <li class="nav__link click"><a href="#" class="nav__link--anchor link__hover-effect link__hover-effect--black"><i class="fas fa-adjust" aria-hidden="true"></i></a></li>
+        <li class="nav__link" onclick="toggleModal()"><a href="#" class="nav__link--anchor link__hover-effect link__hover-effect--black">Contact</a></li>
+        <li class="nav__link click" onclick="toggleContrast()"><a href="#" class="nav__link--anchor link__hover-effect link__hover-effect--black"><i class="fas fa-adjust" aria-hidden="true"></i></a></li>
       </ul>
     </nav>
     <header class="header">
@@ -27,13 +29,13 @@
         <p class="header__para">
           I'm a <b class="orange">Frontend Software Engineer</b> with a strong passion for building web applications with great user experiences.
           <br>
-          Here's a bit more <b class="orange">about me.</b>
+          Here's a bit more <b class="orange click" onclick="toggleModal()">about me.</b>
         </p>
         <div class="social__list">
-          <a href="#" target="_blank" class="social__link click">
+          <a href="https://www.linkedin.com/in/krishpatel520/" target="_blank" class="social__link click">
             <i class="fab fa-linkedin-in"></i>
           </a>
-          <a href="#" target="_blank" class="social__link click">
+          <a href="https://github.com/krishpatel520" target="_blank" class="social__link click">
             <i class="fab fa-github"></i>
           </a>
           <a href="./assets/KrishPatelResume.pdf" target="_blank" class="social__link click">
@@ -42,12 +44,177 @@
         </div>
       </div>
     </header>
-    <button class="mail__btn click">
+    <button class="mail__btn click" onclick="toggleModal()">
       <i class="fas fa-envelope"></i>
     </button>
     <a href="#projects" class="scroll">
       <div class="scroll__icon click"></div>
     </a>
+    <div class="modal">
+      <div class="modal__half modal__about">
+        <h3 class="modal__title modal__title--about">Here's a bit about me.</h3>
+        <h4 class="modal__sub-title modal__sub-title--about">Backend &amp; AI Systems Engineer.</h4>
+        <p class="modal__para">
+          I build backend systems and AI pipelines that run <b class="orange">without a human in the loop</b>, where agents plan, execute and coordinate on their own.
+          <br>
+          At MSBC Group I shipped the <b class="orange">RBAC auth layer</b> now used across our Django microservices, and built <b class="orange">Veritas</b>, a multi-agent fact-checking platform on Celery, Ollama and Kubernetes.
+          <br>
+          Python, FastAPI, Django, LangChain, Docker and Kubernetes. B.Tech (ICT), PDEU, 2026. Open to backend and AI roles in the US and globally.
+        </p>
+        <div class="modal__languages">
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML">
+            <span class="modal__language--name">HTML</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS">
+            <span class="modal__language--name">CSS</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg" alt="JavaScript">
+            <span class="modal__language--name">JavaScript</span>
+          </figure>
+          <figure class="modal__language">
+            <img class="modal__language--img" src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React">
+            <span class="modal__language--name">React</span>
+          </figure>
+        </div>
+      </div>
+      <div class="modal__half modal__contact">
+        <i class="fas fa-times modal__exit click" onclick="toggleModal()" aria-hidden="true"></i>
+        <h3 class="modal__title modal__title--contact">Let's have a chat!</h3>
+        <h4 class="modal__sub-title modal__sub-title--contact">I'm currently open to new opportunities.</h4>
+        <form id="contact__form" onsubmit="contact(event)">
+          <input type="hidden" name="contact_number">
+          <div class="form__item">
+            <label class="form__item--label">Name</label>
+            <input class="input" name="user_name" type="text" required>
+          </div>
+          <div class="form__item">
+            <label class="form__item--label">Email</label>
+            <input class="input" name="user_email" type="email" required>
+          </div>
+          <div class="form__item">
+            <label class="form__item--label">Message</label>
+            <textarea class="input" name="message" type="text" required></textarea>
+          </div>
+          <button id="contact__submit" class="form__submit">Send it my way</button>
+        </form>
+        <div class="modal__overlay modal__overlay--loading">
+          <i class="fas fa-spinner"></i>
+        </div>
+        <div class="modal__overlay modal__overlay--success">
+          Thanks for the message! Looking forward to speaking with you soon.
+        </div>
+      </div>
+    </div>
+    <img src="./assets/shape-semicircle.svg" class="shape shape--0" alt="">
+    <img src="./assets/shape-circle.svg" class="shape shape--1" alt="">
+    <img src="./assets/squiggly.svg" class="shape shape--2" alt="">
+    <img src="./assets/shape-circle.svg" class="shape shape--3" alt="">
+    <img src="./assets/triangle.svg" class="shape shape--4" alt="">
+    <img src="./assets/shape-circle.svg" class="shape shape--5" alt="">
+    <img src="./assets/squiggly.svg" class="shape shape--6" alt="">
+    <img src="./assets/shape-circle.svg" class="shape shape--7" alt="">
+    <img src="./assets/shape-semicircle.svg" class="shape shape--8" alt="">
   </section>
+  <section id="projects">
+    <div class="container">
+      <div class="row">
+        <h1 class="section__title">
+          Here are some of my <span class="orange">projects</span>
+        </h1>
+        <ul class="project__list">
+          <li class="project" data-aos="fade-up" data-aos-duration="600" data-aos-anchor-placement="top-center">
+            <div class="project__wrapper">
+              <img src="./assets/trailhead.jpg" class="project__img" alt="">
+              <div class="project__wrapper--bg"></div>
+              <div class="project__description">
+                <h3 class="project__description--title">Trailhead</h3>
+                <h4 class="project__description--sub-title">Python, FastAPI, PostgreSQL</h4>
+                <p class="project__description--para">
+                  A trip-planning app that turns a destination and budget into a day-by-day itinerary. Users can save, share and edit plans, and see a live cost breakdown as they change them.
+                </p>
+                <div class="project__description--links">
+                  <a href="#" class="project__description--link">
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <a href="#" class="project__description--link">
+                    <i class="fas fa-link"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-aos="fade-up" data-aos-duration="600" data-aos-anchor-placement="top-center">
+            <div class="project__wrapper">
+              <img src="./assets/pulseboard.jpg" class="project__img" alt="">
+              <div class="project__wrapper--bg"></div>
+              <div class="project__description">
+                <h3 class="project__description--title">PulseBoard</h3>
+                <h4 class="project__description--sub-title">HTML, CSS, JavaScript</h4>
+                <p class="project__description--para">
+                  A fitness dashboard that tracks workouts, streaks and personal bests. Interactive charts show weekly progress, with dark mode and a layout that works on any screen.
+                </p>
+                <div class="project__description--links">
+                  <a href="#" class="project__description--link">
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <a href="#" class="project__description--link">
+                    <i class="fas fa-link"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="project" data-aos="fade-up" data-aos-duration="600" data-aos-anchor-placement="top-center">
+            <div class="project__wrapper">
+              <img src="./assets/quietqueue.avif" class="project__img" alt="">
+              <div class="project__wrapper--bg"></div>
+              <div class="project__description">
+                <h3 class="project__description--title">QuietQueue</h3>
+                <h4 class="project__description--sub-title">Django, Celery, Redis</h4>
+                <p class="project__description--para">
+                  A support-ticket tool that sorts incoming requests by urgency and routes them to the right team automatically, with background jobs and a clean admin view.
+                </p>
+                <div class="project__description--links">
+                  <a href="#" class="project__description--link">
+                    <i class="fab fa-github"></i>
+                  </a>
+                  <a href="#" class="project__description--link">
+                    <i class="fas fa-link"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <div class="row footer__row">
+        <a href="#" class="footer__logo">
+          <figure>
+            <img src="./assets/logo.svg" class="footer__logo--img" alt="Logo">
+          </figure>
+        </a>
+        <div class="footer__social--list">
+          <a href="https://github.com/krishpatel520" target="_blank" class="footer__social--link link__hover-effect link__hover-effect--white">GitHub</a>
+          <a href="https://www.linkedin.com/in/krishpatel520/" target="_blank" class="footer__social--link link__hover-effect link__hover-effect--white">LinkedIn</a>
+          <a href="#" onclick="toggleModal()" class="footer__social--link link__hover-effect link__hover-effect--white">Contact</a>
+          <a href="./assets/KrishPatelResume.pdf" target="_blank" class="footer__social--link link__hover-effect link__hover-effect--white">Resume</a>
+        </div>
+        <div class="footer__copyright">Made by Krish Patel</div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
 </body>
 </html>
